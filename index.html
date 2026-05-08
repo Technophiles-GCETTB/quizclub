@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCETTB Quiz Club</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6rem 5% 2rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .event-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .event-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .event-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-upcoming {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-ongoing {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-past {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--gray);
+        }
+
+        /* Leaderboard Section */
+        .leaderboard-container {
+            background: var(--dark);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .leaderboard-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .leader-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .leader-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .rank {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.875rem;
+        }
+
+        .rank-1 { background: linear-gradient(135deg, #ffd700, #ffed4a); color: var(--dark); }
+        .rank-2 { background: linear-gradient(135deg, #c0c0c0, #e8e8e8); color: var(--dark); }
+        .rank-3 { background: linear-gradient(135deg, #cd7f32, #daa520); color: var(--dark); }
+        .rank-other { background: rgba(255, 255, 255, 0.05); color: var(--gray); }
+
+        .leader-info {
+            flex: 1;
+        }
+
+        .leader-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .leader-dept {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .leader-score {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: linear-gradient(145deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.05));
+            border-radius: 1.5rem;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .question-card {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-number {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .quiz-results {
+            display: none;
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) calc(var(--score) * 1%), rgba(255,255,255,0.05) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--dark);
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: relative;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .team-card h3 {
+            margin-bottom: 0.25rem;
+        }
+
+        .team-role {
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .team-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .team-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0.75rem;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .contact-form {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            color: var(--light);
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--light);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 0.75rem;
+            color: var(--light);
+            font-weight: 500;
+            z-index: 9999;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--dark);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .quiz-section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Admin Panel (Hidden by default) */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--primary);
+            z-index: 3000;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            GCETTB Quiz Club
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#leaderboard">Leaderboard</a></li>
+            <li><a href="#quiz">Practice</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-trophy"></i>
+                GCETTB's Premier Quiz Community
+            </div>
+            <h1>Where Knowledge <span>Meets Competition</span></h1>
+            <p>Join the most vibrant quiz community at Government College of Engineering & Textile Technology, Berhampore. Test your knowledge, compete with the best, and become a quiz champion.</p>
+            <div class="hero-buttons">
+                <a href="#quiz" class="btn btn-primary">
+                    <i class="fas fa-play"></i>
+                    Start Quiz
+                </a>
+                <a href="#events" class="btn btn-outline">
+                    <i class="fas fa-calendar"></i>
+                    View Events
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-number" id="statMembers">150+</div>
+                <div class="stat-label">Active Members</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number" id="statEvents">25+</div>
+                <div class="stat-label">Events Hosted</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number" id="statQuestions">1000+</div>
+                <div class="stat-label">Questions Bank</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number" id="statWinners">50+</div>
+                <div class="stat-label">Winners Crowned</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Section -->
+    <section id="events">
+        <div class="section-header fade-in">
+            <h2>Upcoming Events</h2>
+            <p>Participate in our exciting quiz competitions and workshops designed to challenge and inspire.</p>
+        </div>
+        <div class="events-grid" id="eventsContainer">
+            <div class="spinner"></div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard">
+        <div class="section-header fade-in">
+            <h2>Leaderboard</h2>
+            <p>Top performers who have conquered our quizzes and earned their place at the top.</p>
+        </div>
+        <div class="leaderboard-container fade-in">
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="weekly">This Week</button>
+                <button class="tab-btn" data-tab="monthly">This Month</button>
+                <button class="tab-btn" data-tab="alltime">All Time</button>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Quiz Section -->
+    <section id="quiz">
+        <div class="section-header fade-in">
+            <h2>Practice Quiz</h2>
+            <p>Test your knowledge with our curated questions from various categories.</p>
+        </div>
+        <div class="quiz-section fade-in">
+            <div id="quizStart">
+                <i class="fas fa-brain" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3>Ready to Challenge Yourself?</h3>
+                <p style="color: var(--gray); margin: 1rem 0 2rem;">10 questions • Mixed categories • Instant results</p>
+                <button class="btn btn-primary" onclick="startQuiz()">
+                    <i class="fas fa-play"></i>
+                    Start Practice Quiz
+                </button>
+            </div>
+            
+            <div class="quiz-container" id="quizContainer" style="display: none;">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="progressBar"></div>
+                </div>
+                <div id="questionsContainer"></div>
+                <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+                    <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="quiz-results" id="quizResults">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-text" id="scoreText">0/10</div>
+                </div>
+                <h3 id="resultTitle">Quiz Complete!</h3>
+                <p id="resultMessage" style="color: var(--gray); margin: 1rem 0;"></p>
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-primary" onclick="restartQuiz()">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                    <button class="btn btn-outline" onclick="saveScore()" style="margin-left: 0.5rem;">
+                        <i class="fas fa-save"></i> Save Score
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="section-header fade-in">
+            <h2>Our Team</h2>
+            <p>Meet the passionate minds behind GCETTB Quiz Club.</p>
+        </div>
+        <div class="team-grid" id="teamContainer">
+            <div class="team-card fade-in">
+                <div class="team-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Loading...</h3>
+                <div class="team-role">Please wait</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <h2>Get In Touch</h2>
+            <p>Have questions or want to collaborate? Reach out to us.</p>
+        </div>
+        <div class="contact-container fade-in">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Location</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">GCETTB Campus, Berhampore, West Bengal</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">quizclub@gcettb.ac.in</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4>Meeting Time</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Every Saturday, 4:00 PM</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h4>Membership</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Open to all GCETTB students</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="contactName" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="contactEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="contactSubject" required placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contactMessage" required placeholder="Your message..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">GCETTB Quiz Club</div>
+            <p style="color: var(--gray); max-width: 500px; margin: 0 auto;">
+                Fostering a culture of curiosity, learning, and competitive spirit among engineering students.
+            </p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#events">Events</a>
+                <a href="#leaderboard">Leaderboard</a>
+                <a href="#quiz">Practice</a>
+                <a href="#team">Team</a>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">
+                 GCETTB Quiz Club. All rights reserved. <br>
+                <small style="opacity: 0.6;">Government College of Engineering & Textile Technology, Berhampore</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, addDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Your Firebase configuration - Replace with your actual config
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        let app, db;
+        
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            console.log("Firebase initialized successfully");
+        } catch (error) {
+            console.log("Firebase not configured yet - running in demo mode");
+        }
+
+        // Make db available globally for other functions
+        window.db = db;
+        window.firebaseLoaded = !!db;
+    </script>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    navLinks.classList.remove('active');
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Particle Animation
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Toast Notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.borderColor = type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : 'var(--primary)';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Demo Data (Used when Firebase is not configured)
+        const demoEvents = [
+            {
+                title: "General Knowledge Championship",
+                date: "2026-05-15",
+                description: "Test your knowledge across history, geography, science, and current affairs in our flagship event.",
+                status: "upcoming",
+                time: "2:00 PM",
+                venue: "Main Auditorium"
+            },
+            {
+                title: "Tech Quiz 2026",
+                date: "2026-05-22",
+                description: "Dedicated to technology, programming, and engineering concepts. Perfect for tech enthusiasts.",
+                status: "upcoming",
+                time: "3:30 PM",
+                venue: "Seminar Hall"
+            },
+            {
+                title: "Inter-College Quiz Fest",
+                date: "2026-06-01",
+                description: "Compete with quiz clubs from other colleges in this prestigious inter-college competition.",
+                status: "upcoming",
+                time: "10:00 AM",
+                venue: "Central Hall"
+            }
+        ];
+
+        const demoLeaderboard = {
+            weekly: [
+                { name: "Rahul Sharma", dept: "CSE", score: 950 },
+                { name: "Priya Das", dept: "ECE", score: 920 },
+                { name: "Amit Kumar", dept: "IT", score: 890 },
+                { name: "Sneha Roy", dept: "CSE", score: 870 },
+                { name: "Vikram Singh", dept: "ME", score: 840 }
+            ],
+            monthly: [
+                { name: "Priya Das", dept: "ECE", score: 2850 },
+                { name: "Rahul Sharma", dept: "CSE", score: 2720 },
+                { name: "Amit Kumar", dept: "IT", score: 2680 },
+                { name: "Sneha Roy", dept: "CSE", score: 2540 },
+                { name: "Vikram Singh", dept: "ME", score: 2410 }
+            ],
+            alltime: [
+                { name: "Rahul Sharma", dept: "CSE", score: 12500 },
+                { name: "Priya Das", dept: "ECE", score: 11800 },
+                { name: "Amit Kumar", dept: "IT", score: 11200 },
+                { name: "Sneha Roy", dept: "CSE", score: 10800 },
+                { name: "Vikram Singh", dept: "ME", score: 10200 }
+            ]
+        };
+
+        const demoTeam = [
+            { name: "Prof. S. K. Banerjee", role: "Faculty Advisor", icon: "fa-chalkboard-teacher" },
+            { name: "Rahul Sharma", role: "President", icon: "fa-crown" },
+            { name: "Priya Das", role: "Vice President", icon: "fa-star" },
+            { name: "Amit Kumar", role: "Event Coordinator", icon: "fa-calendar-check" },
+            { name: "Sneha Roy", role: "Technical Head", icon: "fa-laptop-code" },
+            { name: "Vikram Singh", role: "Content Lead", icon: "fa-book" }
+        ];
+
+        // Load Events
+        async function loadEvents() {
+            const container = document.getElementById('eventsContainer');
+            
+            try {
+                if (window.db) {
+                    const eventsRef = collection(window.db, 'events');
+                    const q = query(eventsRef, orderBy('date', 'asc'));
+                    const snapshot = await getDocs(q);
+                    
+                    if (!snapshot.empty) {
+                        container.innerHTML = '';
+                        snapshot.forEach(doc => {
+                            const event = doc.data();
+                            container.innerHTML += createEventCard(event);
+                        });
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.log("Using demo data");
+            }
+            
+            // Fallback to demo data
+            container.innerHTML = '';
+            demoEvents.forEach(event => {
+                container.innerHTML += createEventCard(event);
+            });
+        }
+
+        function createEventCard(event) {
+            const dateObj = new Date(event.date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric' 
+            });
+            
+            const statusClass = event.status === 'upcoming' ? 'status-upcoming' : 
+                               event.status === 'ongoing' ? 'status-ongoing' : 'status-past';
+            
+            return `
+                <div class="event-card fade-in">
+                    <div class="event-date">
+                        <i class="fas fa-calendar"></i>
+                        ${formattedDate}
+                    </div>
+                    <h3>${event.title}</h3>
+                    <p>${event.description}</p>
+                    <div class="event-meta">
+                        <span style="color: var(--gray); font-size: 0.875rem;">
+                            <i class="fas fa-clock" style="margin-right: 0.25rem;"></i>${event.time || 'TBA'}
+                        </span>
+                        <span class="event-status ${statusClass}">${event.status}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load Leaderboard
+        async function loadLeaderboard(period = 'weekly') {
+            const container = document.getElementById('leaderboardList');
+            container.innerHTML = '<div class="spinner"></div>';
+            
+            try {
+                if (window.db) {
+                    const lbRef = collection(window.db, `leaderboard_${period}`);
+                    const q = query(lbRef, orderBy('score', 'desc'), limit(10));
+                    const snapshot = await getDocs(q);
+                    
+                    if (!snapshot.empty) {
+                        container.innerHTML = '';
+                        let rank = 1;
+                        snapshot.forEach(doc => {
+                            const data = doc.data();
+                            container.innerHTML += createLeaderItem(data, rank++);
+                        });
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.log("Using demo leaderboard data");
+            }
+            
+            // Fallback to demo data
+            container.innerHTML = '';
+            demoLeaderboard[period].forEach((item, index) => {
+                container.innerHTML += createLeaderItem(item, index + 1);
+            });
+        }
+
+        function createLeaderItem(data, rank) {
+            const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : 'rank-other';
+            return `
+                <div class="leader-item">
+                    <div class="rank ${rankClass}">${rank}</div>
+                    <div class="leader-info">
+                        <div class="leader-name">${data.name}</div>
+                        <div class="leader-dept">${data.dept}</div>
+                    </div>
+                    <div class="leader-score">${data.score}</div>
+                </div>
+            `;
+        }
+
+        // Tab Switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                loadLeaderboard(btn.dataset.tab);
+            });
+        });
+
+        // Load Team
+        async function loadTeam() {
+            const container = document.getElementById('teamContainer');
+            
+            try {
+                if (window.db) {
+                    const teamRef = collection(window.db, 'team');
+                    const snapshot = await getDocs(teamRef);
+                    
+                    if (!snapshot.empty) {
+                        container.innerHTML = '';
+                        snapshot.forEach(doc => {
+                            const member = doc.data();
+                            container.innerHTML += createTeamCard(member);
+                        });
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.log("Using demo team data");
+            }
+            
+            container.innerHTML = '';
+            demoTeam.forEach(member => {
+                container.innerHTML += createTeamCard(member);
+            });
+        }
+
+        function createTeamCard(member) {
+            return `
+                <div class="team-card fade-in">
+                    <div class="team-avatar">
+                        <i class="fas ${member.icon || 'fa-user'}"></i>
+                    </div>
+                    <h3>${member.name}</h3>
+                    <div class="team-role">${member.role}</div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Quiz Logic
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswers = [];
+        
+        const quizQuestions = [
+            {
+                question: "What does CPU stand for?",
+                options: ["Central Processing Unit", "Computer Personal Unit", "Central Processor Unit", "Central Process Unit"],
+                correct: 0
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                correct: 1
+            },
+            {
+                question: "What is the chemical symbol for Gold?",
+                options: ["Go", "Gd", "Au", "Ag"],
+                correct: 2
+            },
+            {
+                question: "Who wrote 'Romeo and Juliet'?",
+                options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
+                correct: 1
+            },
+            {
+                question: "What is the largest ocean on Earth?",
+                options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+                correct: 3
+            },
+            {
+                question: "In which year did India gain independence?",
+                options: ["1945", "1946", "1947", "1948"],
+                correct: 2
+            },
+            {
+                question: "What is the speed of light approximately?",
+                options: ["300,000 km/s", "150,000 km/s", "400,000 km/s", "250,000 km/s"],
+                correct: 0
+            },
+            {
+                question: "Which is the longest river in the world?",
+                options: ["Amazon", "Nile", "Yangtze", "Mississippi"],
+                correct: 1
+            },
+            {
+                question: "What does HTML stand for?",
+                options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"],
+                correct: 0
+            },
+            {
+                question: "Who is known as the 'Father of Computers'?",
+                options: ["Alan Turing", "Charles Babbage", "John von Neumann", "Ada Lovelace"],
+                correct: 1
+            }
+        ];
+
+        function startQuiz() {
+            document.getElementById('quizStart').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('quizResults').style.display = 'none';
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswers = new Array(quizQuestions.length).fill(null);
+            renderQuestion();
+            updateProgress();
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('questionsContainer');
+            const question = quizQuestions[currentQuestion];
+            
+            let optionsHtml = '';
+            question.options.forEach((opt, idx) => {
+                const selected = selectedAnswers[currentQuestion] === idx ? 'selected' : '';
+                optionsHtml += `
+                    <div class="option ${selected}" onclick="selectOption(${idx})">
+                        <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                        <div>${opt}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = `
+                <div class="question-card active">
+                    <span class="question-number">Question ${currentQuestion + 1} of ${quizQuestions.length}</span>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHtml}</div>
+                </div>
+            `;
+            
+            document.getElementById('prevBtn').style.display = currentQuestion === 0 ? 'none' : 'inline-flex';
+            document.getElementById('nextBtn').innerHTML = currentQuestion === quizQuestions.length - 1 ? 
+                'Finish <i class="fas fa-check"></i>' : 'Next <i class="fas fa-arrow-right"></i>';
+        }
+
+        function selectOption(index) {
+            selectedAnswers[currentQuestion] = index;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+                updateProgress();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function finishQuiz() {
+            score = 0;
+            selectedAnswers.forEach((answer, idx) => {
+                if (answer === quizQuestions[idx].correct) score++;
+            });
+            
+            document.getElementById('quizContainer').style.display = 'none';
+            const results = document.getElementById('quizResults');
+            results.style.display = 'block';
+            
+            const percentage = (score / quizQuestions.length) * 100;
+            document.getElementById('scoreCircle').style.setProperty('--score', percentage);
+            document.getElementById('scoreText').textContent = `${score}/${quizQuestions.length}`;
+            
+            let title, message;
+            if (percentage >= 80) {
+                title = "Outstanding! 🎉";
+                message = "You're a quiz master! Your knowledge is truly impressive.";
+            } else if (percentage >= 60) {
+                title = "Well Done! 👏";
+                message = "Good job! You have a solid grasp of general knowledge.";
+            } else if (percentage >= 40) {
+                title = "Not Bad! 📚";
+                message = "Keep practicing! You're on the right track.";
+            } else {
+                title = "Keep Learning! 💪";
+                message = "Don't give up! Every expert was once a beginner.";
+            }
+            
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        async function saveScore() {
+            const name = prompt("Enter your name for the leaderboard:");
+            if (!name) return;
+            
+            try {
+                if (window.db) {
+                    await addDoc(collection(window.db, 'leaderboard_weekly'), {
+                        name: name,
+                        dept: "General",
+                        score: score * 100,
+                        timestamp: serverTimestamp()
+                    });
+                    showToast("Score saved successfully!", "success");
+                    loadLeaderboard('weekly');
+                } else {
+                    showToast("Firebase not configured. Score saved locally.", "info");
+                }
+            } catch (error) {
+                showToast("Error saving score. Please try again.", "error");
+            }
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value
+            };
+            
+            try {
+                if (window.db) {
+                    await addDoc(collection(window.db, 'contacts'), {
+                        ...formData,
+                        timestamp: serverTimestamp()
+                    });
+                    showToast("Message sent successfully!", "success");
+                    e.target.reset();
+                } else {
+                    showToast("Firebase not configured. Message saved locally.", "info");
+                    console.log("Form data:", formData);
+                    e.target.reset();
+                }
+            } catch (error) {
+                showToast("Error sending message. Please try again.", "error");
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadEvents();
+            loadLeaderboard('weekly');
+            loadTeam();
+            
+            // Animate stats on scroll
+            const statsSection = document.querySelector('.stats');
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateStats();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statsObserver.observe(statsSection);
+        });
+
+        function animateStats() {
+            const stats = [
+                { id: 'statMembers', target: 150, suffix: '+' },
+                { id: 'statEvents', target: 25, suffix: '+' },
+                { id: 'statQuestions', target: 1000, suffix: '+' },
+                { id: 'statWinners', target: 50, suffix: '+' }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                let current = 0;
+                const increment = stat.target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        current = stat.target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current) + stat.suffix;
+                }, 30);
+            });
+        }
+    </script>
+</body>
+</html>
